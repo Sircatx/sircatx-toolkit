@@ -154,8 +154,8 @@ const EN: Translations = {
 	quickSearch: "Quick search",
 	quickSearchPlaceholder: "Search titles and properties",
 	quickSearchDisabledNotice: "Quick search is disabled in plugin settings.",
-	quickSearchReplaceMobileNavbar: "Use Quick search from the mobile bottom search button",
-	quickSearchReplaceMobileNavbarDesc: "Redirect the magnifying-glass button in the mobile bottom navigation bar. Turn this off to restore Obsidian's full-text search."
+	quickSearchReplaceMobileNavbar: "Open sidebar search from the mobile bottom search button",
+	quickSearchReplaceMobileNavbarDesc: "Open Obsidian's built-in left sidebar search. Turn this off to keep the default bottom button behavior."
 };
 
 const KO: Translations = {
@@ -233,8 +233,8 @@ const KO: Translations = {
 	quickSearch: "빠른 검색",
 	quickSearchPlaceholder: "제목 및 속성 검색",
 	quickSearchDisabledNotice: "플러그인 설정에서 빠른 검색이 비활성화되어 있습니다.",
-	quickSearchReplaceMobileNavbar: "모바일 하단 검색 버튼에서 빠른 검색 사용",
-	quickSearchReplaceMobileNavbarDesc: "모바일 하단 탐색 막대의 돋보기 버튼을 전환합니다. Obsidian 전체 텍스트 검색을 복원하려면 끄세요."
+	quickSearchReplaceMobileNavbar: "모바일 하단 검색 버튼에서 사이드바 검색 열기",
+	quickSearchReplaceMobileNavbarDesc: "Obsidian의 기본 왼쪽 사이드바 검색을 엽니다. 끄면 하단 버튼의 기본 동작을 유지합니다."
 };
 
 const ZH_CN: Translations = {
@@ -312,8 +312,8 @@ const ZH_CN: Translations = {
 	quickSearch: "快捷搜索",
 	quickSearchPlaceholder: "搜索标题和笔记属性",
 	quickSearchDisabledNotice: "快捷搜索已在插件设置中关闭。",
-	quickSearchReplaceMobileNavbar: "移动端底部搜索按钮打开快捷搜索",
-	quickSearchReplaceMobileNavbarDesc: "接管移动端底部导航栏的放大镜按钮；关闭后恢复 Obsidian 原生全文搜索。"
+	quickSearchReplaceMobileNavbar: "移动端底部搜索按钮打开系统搜索",
+	quickSearchReplaceMobileNavbarDesc: "点击底部放大镜打开 Obsidian 左侧内置全文搜索；关闭后保留底部按钮的默认行为。"
 };
 
 export function getTranslations(): Translations {

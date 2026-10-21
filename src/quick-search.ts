@@ -65,7 +65,6 @@ export class QuickSearchManager {
 	register(): void {
 		this.plugin.registerDomEvent(document, "click", (event) => {
 			if (!Platform.isMobileApp
-				|| !this.plugin.settings.quickSearchEnabled
 				|| !this.plugin.settings.quickSearchReplaceMobileNavbar) return;
 
 			const target = event.target;
@@ -73,9 +72,14 @@ export class QuickSearchManager {
 			const action = target.closest(".mobile-navbar .mobile-navbar-action");
 			if (!action?.querySelector("svg.lucide-search, .svg-icon.lucide-search")) return;
 
+			// Use the same command as Obsidian's left sidebar search.
+			const app = this.plugin.app as typeof this.plugin.app & {
+				commands?: { executeCommandById(id: string): boolean };
+			};
+			if (!app.commands?.executeCommandById("global-search:open")) return;
+
 			event.preventDefault();
 			event.stopImmediatePropagation();
-			this.open();
 		}, { capture: true });
 	}
 
