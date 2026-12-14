@@ -9,11 +9,6 @@
 	user-select: all;
 }
 
-.sircatx-toolkit-todo-status {
-	margin-top: 0.75em;
-	color: var(--text-muted);
-}
-
 .sircatx-toolkit-module-group {
 	margin-bottom: 26px;
 }
