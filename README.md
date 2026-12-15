@@ -21,6 +21,7 @@ A modular Obsidian toolkit for startup and quick pages, quick search, inline cod
 - Searches note titles and cached note properties across the vault without reading note bodies.
 - Supports ordinary fuzzy matching; titles and aliases also support Chinese full pinyin and pinyin initials.
 - Opens from the command palette or the search ribbon action and can be disabled in settings.
+- On mobile, startup and return from the background select Files in the left sidebar without opening it or clearing your search. This is on by default and can be disabled under Quick search.
 - An optional, disabled-by-default setting opens Obsidian's built-in left sidebar search from the mobile bottom search button, independently of the Quick search toggle; turning it off keeps the button's default behavior.
 - Ignores Obsidian's internal `position` metadata and limits each indexed property value to 200 characters.
 
@@ -100,6 +101,7 @@ MIT. The reading-mode lock implementation is derived from GOODJINC's View Mode L
 - 新增“快捷搜索”模块：全库搜索笔记标题和 Obsidian 已缓存的笔记属性，不读取正文。
 - 标题和别名支持中文、模糊匹配、全拼和拼音首字母；可从命令面板或搜索快捷按钮打开。
 - 可选将移动端底部的放大镜按钮改为打开 Obsidian 左侧内置全文搜索，该选项默认关闭；此入口独立于快捷搜索开关，关闭后保留底部按钮的默认行为。
+- 移动端启动或从后台返回时，左侧栏默认切回文件列表，不主动展开，也不清空搜索内容。可在快捷搜索设置中单独关闭。
 - 在阅读视图和实时预览的行内代码后显示 📋，点击即可复制，代码块不受影响。
 - 分别设置桌面端和移动端的阅读模式锁定行为。
 - 按文件夹、标签或属性值建立锁定规则。

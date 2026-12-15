@@ -1,4 +1,4 @@
-import { getAllTags, MarkdownView, Notice, Platform, Plugin, TFile, type CachedMetadata } from "obsidian";
+import { getAllTags, MarkdownView, Notice, Platform, Plugin, TFile, type WorkspaceLeaf, type CachedMetadata } from "obsidian";
 import { pinyin } from "pinyin-pro";
 import { getTranslations } from "./i18n";
 import { registerCopyInlineCode } from "./copy-inline-code";
@@ -39,6 +39,14 @@ export default class ViewModeLockPlugin extends Plugin {
 		this.startupHomepage.register();
 		this.quickSearch.register();
 		this.quickPages.register();
+		if (Platform.isMobileApp) {
+			this.app.workspace.onLayoutReady(() => {
+				this.restoreMobileFileList();
+				this.registerDomEvent(document, "visibilitychange", () => {
+					if (document.visibilityState === "visible") this.restoreMobileFileList();
+				});
+			});
+		}
 		const translations = getTranslations();
 		this.addRibbonIcon("home", translations.myHomepage, () => void this.startupHomepage.openCurrent());
 		this.addRibbonIcon("search", translations.quickSearch, () => this.quickSearch.open());
@@ -78,6 +86,17 @@ export default class ViewModeLockPlugin extends Plugin {
 		}));
 
 		this.app.workspace.onLayoutReady(() => this.queueEnforcement());
+	}
+
+	private restoreMobileFileList(): void {
+		if (!this.settings.mobileFileListOnResume) return;
+		const workspace = this.app.workspace;
+		const drawer = workspace.leftSplit as typeof workspace.leftSplit & { openLeaf?: (leaf: WorkspaceLeaf) => void };
+		// Mobile drawer.openLeaf selects a tab without expanding the drawer.
+		// Avoid revealLeaf as a fallback: it would open the sidebar and move focus.
+		if (!drawer || typeof drawer.openLeaf !== "function") return;
+		const files = workspace.getLeavesOfType("file-explorer").find(leaf => leaf.parent === drawer);
+		if (files) drawer.openLeaf(files);
 	}
 
 	async loadSettings(): Promise<void> {
