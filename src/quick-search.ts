@@ -63,14 +63,18 @@ export class QuickSearchManager {
 	constructor(private readonly plugin: ViewModeLockPlugin) {}
 
 	register(): void {
-		this.plugin.registerDomEvent(document, "click", (event) => {
+		this.plugin.registerDomEvent(window, "click", (event) => {
 			if (!Platform.isMobileApp
 				|| !this.plugin.settings.quickSearchReplaceMobileNavbar) return;
 
 			const target = event.target;
 			if (!(target instanceof Element)) return;
-			const action = target.closest(".mobile-navbar .mobile-navbar-action");
-			if (!action?.querySelector("svg.lucide-search, .svg-icon.lucide-search")) return;
+			const switcher = target.closest(".mobile-navbar-action-quick-switcher");
+			if (!switcher) {
+				// Older builds only identify the search action by its icon.
+				const action = target.closest(".mobile-navbar .mobile-navbar-action");
+				if (!action?.querySelector(".lucide-search")) return;
+			}
 
 			// Use the same command as Obsidian's left sidebar search.
 			const app = this.plugin.app as typeof this.plugin.app & {
