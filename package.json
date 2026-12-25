@@ -1,6 +1,6 @@
 {
   "name": "obsidian-sircatx-toolkit",
-  "version": "1.11.1",
+  "version": "1.11.2",
   "private": true,
   "description": "可扩展的中文增强工具箱。",
   "main": "main.js",

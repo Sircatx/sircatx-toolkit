@@ -62,7 +62,40 @@ class QuickSearchModal extends FuzzySuggestModal<QuickSearchItem> {
 export class QuickSearchManager {
 	constructor(private readonly plugin: ViewModeLockPlugin) {}
 
+	private openSidebarSearch(): boolean {
+		const app = this.plugin.app as typeof this.plugin.app & {
+			commands?: { executeCommandById(id: string): boolean };
+		};
+		return app.commands?.executeCommandById("global-search:open") ?? false;
+	}
+
+	private registerNativeNavbar(): void {
+		// Native iOS buttons invoke this method directly, bypassing DOM clicks.
+		const app = this.plugin.app as typeof this.plugin.app & {
+			mobileNavbar?: { openQuickSwitcher?: () => void };
+		};
+		const navbar = app.mobileNavbar;
+		const original = navbar?.openQuickSwitcher;
+		if (!navbar || typeof original !== "function") return;
+
+		const redirect = () => {
+			if (this.plugin.settings.quickSearchReplaceMobileNavbar && this.openSidebarSearch()) return;
+			original.call(navbar);
+		};
+		navbar.openQuickSwitcher = redirect;
+		this.plugin.register(() => {
+			if (navbar.openQuickSwitcher === redirect) navbar.openQuickSwitcher = original;
+		});
+	}
+
 	register(): void {
+		if (Platform.isMobileApp) {
+			let unloaded = false;
+			this.plugin.register(() => { unloaded = true; });
+			this.plugin.app.workspace.onLayoutReady(() => {
+				if (!unloaded) this.registerNativeNavbar();
+			});
+		}
 		this.plugin.registerDomEvent(window, "click", (event) => {
 			if (!Platform.isMobileApp
 				|| !this.plugin.settings.quickSearchReplaceMobileNavbar) return;
@@ -76,11 +109,7 @@ export class QuickSearchManager {
 				if (!action?.querySelector(".lucide-search")) return;
 			}
 
-			// Use the same command as Obsidian's left sidebar search.
-			const app = this.plugin.app as typeof this.plugin.app & {
-				commands?: { executeCommandById(id: string): boolean };
-			};
-			if (!app.commands?.executeCommandById("global-search:open")) return;
+			if (!this.openSidebarSearch()) return;
 
 			event.preventDefault();
 			event.stopImmediatePropagation();
