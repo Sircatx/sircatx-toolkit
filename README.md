@@ -2,76 +2,38 @@
 
 English | [简体中文](#简体中文)
 
-A modular Obsidian toolkit for startup and quick pages, quick search, inline code copying, updated-time properties, and reading mode locks. Every feature is independently configurable on desktop and mobile where applicable.
+Find notes by title, property, or pinyin. Choose a homepage for each device, pin mobile shortcuts, and control how notes open. You can also copy inline code and keep an updated-time property on your notes.
 
-## Features
+Enable the plugin, then open **Settings → Sircatx Toolkit**. Requires Obsidian 1.13.0 or later.
 
-### Startup homepage
+## Find a note
 
-- Selects separate startup notes for desktop and mobile devices.
-- Opens the configured note once after the workspace is ready.
-- Clicking the input opens a searchable note picker. A My homepage ribbon action is available on desktop and in the mobile shortcuts menu.
-- Leaving a device path empty disables the feature on that device.
-- Adds any number of Quick pages to the mobile function area. Desktop shortcuts are not created.
-- My homepage continues to open the configured startup homepage directly.
-- Exposes offline filename search keys for Chinese full-pinyin and pinyin-initial matching, powered by `pinyin-pro`. Note contents are never scanned.
+- **Quick search** is on by default. Open it from the command palette or ribbon. It matches Markdown filenames and cached property names and values, including aliases. For Chinese titles and aliases, try full pinyin or initials. For example, type `gongdanzhushou` or `gdzs` to find 工单助手.
+- **Search note contents on mobile** with Obsidian’s built-in Search. Under **Quick search**, enable **Open sidebar search from the mobile bottom search button**. Tap the bottom magnifying glass to open full-text search in the left sidebar. Turn the option off to restore the default Quick switcher. This option is off by default and works independently of Quick search.
 
-### Quick search
+Quick search skips note bodies, nested objects, and internal `position` metadata. It uses up to 200 characters per property value.
 
-- Searches note titles and cached note properties across the vault without reading note bodies.
-- Supports ordinary fuzzy matching; titles and aliases also support Chinese full pinyin and pinyin initials.
-- Opens from the command palette or the search ribbon action and can be disabled in settings.
-- On mobile, startup and return from the background select Files in the left sidebar without opening it or clearing your search. This is on by default and can be disabled under Quick search.
-- An optional, disabled-by-default setting opens Obsidian's built-in left sidebar search from the mobile bottom search button, independently of the Quick search toggle; turning it off keeps the button's default behavior. Version 1.11.2 also handles the native iOS navigation bar.
-- Ignores Obsidian's internal `position` metadata and limits each indexed property value to 200 characters.
+## Set up navigation
 
-### Inline code copy
+Choose a startup note for desktop and another for mobile. Leave either field blank to skip that device. **My homepage** returns to the configured note. On mobile, use **Add quick page** to create a separate shortcut for each favorite note.
 
-- Shows a 📋 icon after inline code in Reading view and Live Preview.
-- Copies the inline code text when the icon is clicked.
-- Does not affect fenced code blocks.
+**Select Files on mobile startup and resume** is on by default. It selects the file list without opening the sidebar or clearing your search. Turn it off under **Quick search** to keep your last sidebar selection.
 
-### Reading mode lock
+## Lock Reading view
 
-- Configures separate behavior for desktop and mobile devices.
-- Locks notes by folder, tag, or property rules.
-- Enables Reading view lock for an individual note with a configurable property.
-- Suggests existing folders, tags, properties, and property values while editing rules.
+Choose a policy for each device. **Always use Reading view** and **Disable locking** take precedence over note settings and rules. With **Follow existing rules**, the plugin checks the note property first, then folder, tag, or property rules. The rule editor suggests existing values.
 
-### Note updated time
-
-- Maintains an `更新时间` property for the active Markdown note.
-- Adds the property automatically when a Markdown note is created, with a setting to disable this behavior.
-- Can make the managed value read-only in the Properties UI while still allowing source-mode YAML editing.
-- Writes the local time 30 seconds after editing stops.
-- Uses the `YYYY-MM-DD HH:mm` format without scanning the vault.
-- Can be disabled and the property name can be changed in settings.
-
-## Usage
-
-Open **Settings → Sircatx Toolkit** after installing and enabling the plugin.
-
-Device behavior has the highest priority:
-
-- **Follow existing rules** applies the note-level override and matching rules.
-- **Always use Reading view** forces every note into Reading view on that device.
-- **Disable locking** allows view modes to be changed freely on that device.
-
-### Note-level override
-
-Add the `阅读模式` property to a note:
+To lock one note, add this property to its frontmatter. You can also use `是` as the value or change the property name in settings.
 
 ```yaml
 阅读模式: reading
 ```
 
-Supported values are `是` and `reading`. Both lock the note in Reading view. The property name can be changed in plugin settings.
+## Copy code and track edits
 
-### Rule priority
-
-1. Device behavior
-2. Note-level override
-3. Folder, tag, or property rule
+- Click the clipboard icon after inline code in Reading view or Live Preview. Fenced code blocks are unchanged.
+- After 30 seconds without edits, the plugin writes local time to `更新时间` if the note is still active. The format is `YYYY-MM-DD HH:mm`. You can rename the property or turn off tracking.
+- By default, new Markdown notes receive this property automatically and the Properties panel protects it from manual edits. Both options can be disabled separately. Source mode still allows YAML edits.
 
 ## Manual installation
 
@@ -91,24 +53,35 @@ MIT. The reading-mode lock implementation is derived from GOODJINC's View Mode L
 
 ## 简体中文
 
-一款模块化的 Obsidian 增强工具箱，提供启动主页与快捷页面、快捷搜索、行内代码复制、笔记更新时间维护和阅读模式锁定。各项功能可独立配置，并在适用时支持桌面端和移动端。
+按标题、属性或拼音查找笔记，为电脑和手机分别设置主页，给常用笔记添加手机快捷入口。还可以按规则锁定阅读模式、复制行内代码、自动记录更新时间。
 
-### 功能
+需要 Obsidian 1.13.0 或更高版本。启用插件后，打开 **设置 → Sircatx Toolkit**。
 
-- 分别设置桌面端和移动端的启动主页，打开应用后自动进入指定笔记。
-- 可添加任意数量的移动端快捷页面，每篇笔记会显示为移动端功能区的独立快捷按钮；不创建桌面端快捷按钮，“我的主页”仍直接打开启动主页。
-- 使用 `pinyin-pro` 在本地生成中文全拼和拼音首字母搜索键，支持移动端和离线使用；只转换文件名，不扫描笔记正文。
-- 新增“快捷搜索”模块：全库搜索笔记标题和 Obsidian 已缓存的笔记属性，不读取正文。
-- 标题和别名支持中文、模糊匹配、全拼和拼音首字母；可从命令面板或搜索快捷按钮打开。
-- 可选将移动端底部的放大镜按钮改为打开 Obsidian 左侧内置全文搜索，该选项默认关闭；此入口独立于快捷搜索开关，关闭后保留底部按钮的默认行为。1.11.2 也支持 iOS 原生浮动底栏，其他入口仍可使用快速切换。
-- 移动端启动或从后台返回时，左侧栏默认切回文件列表，不主动展开，也不清空搜索内容。可在快捷搜索设置中单独关闭。
-- 在阅读视图和实时预览的行内代码后显示 📋，点击即可复制，代码块不受影响。
-- 分别设置桌面端和移动端的阅读模式锁定行为。
-- 按文件夹、标签或属性值建立锁定规则。
-- 使用 `阅读模式: 是` 或 `阅读模式: reading` 为单篇笔记启用阅读模式锁定。
-- 输入规则时自动提示现有文件夹、标签、属性及属性值。
-- 停止编辑 30 秒后，自动维护当前笔记的 `更新时间` 属性，格式为 `YYYY-MM-DD HH:mm`。
-- 新建 Markdown 笔记时自动添加该属性，可在设置中关闭。
-- 可禁止在笔记属性界面中手动修改更新时间；源码模式仍可编辑 YAML。
+### 查找笔记
 
-安装后打开 **设置 → Sircatx Toolkit** 进行配置。请勿同时启用功能重复的独立插件。
+- **按标题或属性查找**。从命令面板或功能区打开「快捷搜索」。输入文件名、属性名、属性值或别名即可查找 Markdown 笔记。中文标题和别名支持全拼和首字母，例如输入 `gongdanzhushou` 或 `gdzs` 查找「工单助手」。
+- **在手机上搜正文**。进入「快捷搜索」设置，开启「移动端底部搜索按钮打开系统搜索」。点击底栏放大镜即可打开左侧栏的 Obsidian 内置全文搜索。关闭后恢复「切换或创建文件」。此选项默认关闭，独立于「启用快捷搜索」。
+
+快捷搜索默认开启，只读取文件名和缓存的属性，每个属性值最多取前 200 个字符，跳过正文、嵌套对象和内部字段 `position`。
+
+### 主页与手机导航
+
+分别选择桌面端和移动端的启动主页，留空的设备会跳过自动打开。点击「我的主页」可随时回到该设备的主页。用「添加快捷页面」为常用笔记创建独立的手机功能区按钮，不影响桌面端。
+
+「移动端启动或返回前台时切回文件列表」默认开启。它只切换左侧栏中的选项，不会自动展开侧栏或清空搜索词。想保留上次选中的面板，可在「快捷搜索」设置中关闭此项。
+
+### 阅读模式锁定
+
+桌面端和移动端可以分别设置。设备上的强制阅读或禁用锁定优先级最高。按规则执行时，先检查单篇笔记属性，再匹配文件夹、标签或属性规则。编辑规则时会提示已有选项。
+
+要锁定单篇笔记，在笔记属性里添加以下内容。属性值也可填 `是`，属性名可在设置中修改。
+
+```yaml
+阅读模式: reading
+```
+
+### 复制代码与记录更新时间
+
+- 在阅读视图或实时预览中，点击行内代码后的剪贴板图标即可复制。多行围栏代码块保持原样。
+- 停止编辑 30 秒后，如果当前仍打开这篇笔记，插件会将本地时间写入 `更新时间`，格式为 `YYYY-MM-DD HH:mm`。可修改属性名或关闭自动更新。
+- 默认给新建的 Markdown 笔记添加该属性，并在属性面板中设为只读。两项设置可分别关闭，源码模式下仍可编辑 YAML。
