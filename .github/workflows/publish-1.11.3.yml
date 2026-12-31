@@ -1,0 +1,66 @@
+name: Release Obsidian plugin
+
+on:
+  push:
+    branches: [release-1.11.3]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          ref: ec6c3dcd0a0c6786e02fc7cb4ddc8197d813ac23
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Verify release version
+        shell: bash
+        run: |
+          manifest_version="$(node -p "require('./manifest.json').version")"
+          if [[ "1.11.3" != "$manifest_version" ]]; then
+            echo "Tag '1.11.3' does not match manifest version '$manifest_version'."
+            exit 1
+          fi
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+          npm run lint
+
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: Publish verified assets for 1.11.3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "ec6c3dcd0a0c6786e02fc7cb4ddc8197d813ac23"
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "ec6c3dcd0a0c6786e02fc7cb4ddc8197d813ac23"
+          git tag 1.11.3
+          git push origin refs/tags/1.11.3
+          gh release create 1.11.3 --verify-tag --draft --title 1.11.3 --notes "移动端冷启动默认选中文件列表，从后台返回时保留当前侧栏。开启底栏全文搜索后，点击放大镜会尝试聚焦搜索框。" main.js manifest.json styles.css
+          test "$(gh release view 1.11.3 --json assets --jq '.assets | length')" = 3
+          gh release edit 1.11.3 --draft=false --latest
+          gh release view 1.11.3 --json url,isDraft
