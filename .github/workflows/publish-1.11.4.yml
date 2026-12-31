@@ -1,0 +1,66 @@
+name: Release Obsidian plugin
+
+on:
+  push:
+    branches: [release-1.11.4]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          ref: 92917d6c62d32cad4fb7bbe21a712daca4103239
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Verify release version
+        shell: bash
+        run: |
+          manifest_version="$(node -p "require('./manifest.json').version")"
+          if [[ "1.11.4" != "$manifest_version" ]]; then
+            echo "Tag '1.11.4' does not match manifest version '$manifest_version'."
+            exit 1
+          fi
+
+      - name: Install dependencies and build
+        run: |
+          npm ci
+          npm run build
+          npm run lint
+
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-path: |
+            main.js
+            manifest.json
+            styles.css
+
+      - name: Publish verified assets for 1.11.4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "92917d6c62d32cad4fb7bbe21a712daca4103239"
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "92917d6c62d32cad4fb7bbe21a712daca4103239"
+          git tag 1.11.4
+          git push origin refs/tags/1.11.4
+          gh release create 1.11.4 --verify-tag --draft --title 1.11.4 --notes "快捷搜索遵循 Obsidian 的排除文件设置。按标题、别名、属性、全拼或首字母搜索时，均隐藏被排除的笔记。" main.js manifest.json styles.css
+          test "$(gh release view 1.11.4 --json assets --jq '.assets | length')" = 3
+          gh release edit 1.11.4 --draft=false --latest
+          gh release view 1.11.4 --json url,isDraft
