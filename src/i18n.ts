@@ -75,8 +75,8 @@ export interface Translations {
 	quickSearch: string;
 	quickSearchPlaceholder: string;
 	quickSearchDisabledNotice: string;
-	mobileFileListOnResume: string;
-	mobileFileListOnResumeDesc: string;
+	mobileFileListOnStartup: string;
+	mobileFileListOnStartupDesc: string;
 	quickSearchReplaceMobileNavbar: string;
 	quickSearchReplaceMobileNavbarDesc: string;
 }
@@ -156,8 +156,8 @@ const EN: Translations = {
 	quickSearch: "Quick search",
 	quickSearchPlaceholder: "Search titles and properties",
 	quickSearchDisabledNotice: "Quick search is disabled in plugin settings.",
-	mobileFileListOnResume: "Select Files on mobile startup and resume",
-	mobileFileListOnResumeDesc: "Select the file list in the left sidebar without opening it or clearing your search.",
+	mobileFileListOnStartup: "Select Files on mobile startup",
+	mobileFileListOnStartupDesc: "Keep the sidebar closed if it was closed. Resuming the app leaves the current tab unchanged.",
 	quickSearchReplaceMobileNavbar: "Open sidebar search from the mobile bottom search button",
 	quickSearchReplaceMobileNavbarDesc: "Open Obsidian's built-in left sidebar search. Turn this off to keep the default bottom button behavior."
 };
@@ -237,8 +237,8 @@ const KO: Translations = {
 	quickSearch: "빠른 검색",
 	quickSearchPlaceholder: "제목 및 속성 검색",
 	quickSearchDisabledNotice: "플러그인 설정에서 빠른 검색이 비활성화되어 있습니다.",
-	mobileFileListOnResume: "모바일 시작 및 복귀 시 파일 목록 선택",
-	mobileFileListOnResumeDesc: "왼쪽 사이드바를 열거나 검색어를 지우지 않고 파일 목록을 선택합니다.",
+	mobileFileListOnStartup: "모바일 앱 시작 시 파일 목록 선택",
+	mobileFileListOnStartupDesc: "사이드바를 펼치지 않으며 앱으로 돌아올 때는 현재 탭을 유지합니다.",
 	quickSearchReplaceMobileNavbar: "모바일 하단 검색 버튼에서 사이드바 검색 열기",
 	quickSearchReplaceMobileNavbarDesc: "Obsidian의 기본 왼쪽 사이드바 검색을 엽니다. 끄면 하단 버튼의 기본 동작을 유지합니다."
 };
@@ -318,8 +318,8 @@ const ZH_CN: Translations = {
 	quickSearch: "快捷搜索",
 	quickSearchPlaceholder: "搜索标题和笔记属性",
 	quickSearchDisabledNotice: "快捷搜索已在插件设置中关闭。",
-	mobileFileListOnResume: "移动端启动或返回前台时切回文件列表",
-	mobileFileListOnResumeDesc: "仅切换左侧栏标签，不主动展开侧栏，也不清空搜索内容。",
+	mobileFileListOnStartup: "移动端冷启动时选中文件列表",
+	mobileFileListOnStartupDesc: "仅在启动时选中左侧栏的文件列表，不展开侧栏。从后台返回时保留当前标签。",
 	quickSearchReplaceMobileNavbar: "移动端底部搜索按钮打开系统搜索",
 	quickSearchReplaceMobileNavbarDesc: "点击底部放大镜打开 Obsidian 左侧内置全文搜索；关闭后保留底部按钮的默认行为。"
 };

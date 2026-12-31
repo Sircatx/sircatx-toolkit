@@ -31,6 +31,7 @@ export default class ViewModeLockPlugin extends Plugin {
 	private suggestionIndexReady = false;
 
 	async onload(): Promise<void> {
+		const mobileStartup = Platform.isMobileApp && !this.app.workspace.layoutReady;
 		await this.loadSettings();
 		this.addSettingTab(new ViewModeLockSettingTab(this.app, this));
 		registerCopyInlineCode(this);
@@ -39,13 +40,8 @@ export default class ViewModeLockPlugin extends Plugin {
 		this.startupHomepage.register();
 		this.quickSearch.register();
 		this.quickPages.register();
-		if (Platform.isMobileApp) {
-			this.app.workspace.onLayoutReady(() => {
-				this.restoreMobileFileList();
-				this.registerDomEvent(document, "visibilitychange", () => {
-					if (document.visibilityState === "visible") this.restoreMobileFileList();
-				});
-			});
+		if (mobileStartup) {
+			this.app.workspace.onLayoutReady(() => this.selectMobileFiles());
 		}
 		const translations = getTranslations();
 		this.addRibbonIcon("home", translations.myHomepage, () => void this.startupHomepage.openCurrent());
@@ -88,8 +84,8 @@ export default class ViewModeLockPlugin extends Plugin {
 		this.app.workspace.onLayoutReady(() => this.queueEnforcement());
 	}
 
-	private restoreMobileFileList(): void {
-		if (!this.settings.mobileFileListOnResume) return;
+	private selectMobileFiles(): void {
+		if (!this.settings.mobileFileListOnStartup) return;
 		const workspace = this.app.workspace;
 		const drawer = workspace.leftSplit as typeof workspace.leftSplit & { openLeaf?: (leaf: WorkspaceLeaf) => void };
 		// Mobile drawer.openLeaf selects a tab without expanding the drawer.
@@ -102,6 +98,14 @@ export default class ViewModeLockPlugin extends Plugin {
 	async loadSettings(): Promise<void> {
 		const stored = await this.loadData() as Partial<ViewModeLockSettings> | null;
 		if (stored) {
+			if ("mobileSearchOnStartup" in stored && typeof stored.mobileSearchOnStartup === "boolean") {
+				stored.mobileFileListOnStartup ??= stored.mobileSearchOnStartup;
+				delete stored.mobileSearchOnStartup;
+			}
+			if ("mobileFileListOnResume" in stored && typeof stored.mobileFileListOnResume === "boolean") {
+				stored.mobileFileListOnStartup ??= stored.mobileFileListOnResume;
+				delete stored.mobileFileListOnResume;
+			}
 			const legacyKeys = Object.keys(stored).filter(key => key.startsWith("microsoftTodo"));
 			for (const key of legacyKeys) Reflect.deleteProperty(stored, key);
 			if (legacyKeys.length) await this.saveData(stored);

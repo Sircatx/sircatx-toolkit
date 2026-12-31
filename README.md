@@ -9,7 +9,7 @@ Enable the plugin, then open **Settings → Sircatx Toolkit**. Requires Obsidian
 ## Find a note
 
 - **Quick search** is on by default. Open it from the command palette or ribbon. It matches Markdown filenames and cached property names and values, including aliases. For Chinese titles and aliases, try full pinyin or initials. For example, type `gongdanzhushou` or `gdzs` to find 工单助手.
-- **Search note contents on mobile** with Obsidian’s built-in Search. Under **Quick search**, enable **Open sidebar search from the mobile bottom search button**. Tap the bottom magnifying glass to open full-text search in the left sidebar. Turn the option off to restore the default Quick switcher. This option is off by default and works independently of Quick search.
+- **Search note contents on mobile** with Obsidian’s built-in Search. Under **Quick search**, enable **Open sidebar search from the mobile bottom search button**. Tap the bottom magnifying glass to open full-text search in the left sidebar. The plugin tries to focus the search field as the sidebar opens. Turn the option off to restore the default Quick switcher. This option is off by default and works independently of Quick search.
 
 Quick search skips note bodies, nested objects, and internal `position` metadata. It uses up to 200 characters per property value.
 
@@ -17,7 +17,7 @@ Quick search skips note bodies, nested objects, and internal `position` metadata
 
 Choose a startup note for desktop and another for mobile. Leave either field blank to skip that device. **My homepage** returns to the configured note. On mobile, use **Add quick page** to create a separate shortcut for each favorite note.
 
-**Select Files on mobile startup and resume** is on by default. It selects the file list without opening the sidebar or clearing your search. Turn it off under **Quick search** to keep your last sidebar selection.
+**Select Files on mobile startup** is on by default. It selects the Files tab without expanding the sidebar. Returning from the background keeps the current tab. Turn it off under **Quick search** to keep your last sidebar selection.
 
 ## Lock Reading view
 
@@ -60,7 +60,7 @@ MIT. The reading-mode lock implementation is derived from GOODJINC's View Mode L
 ### 查找笔记
 
 - **按标题或属性查找**。从命令面板或功能区打开「快捷搜索」。输入文件名、属性名、属性值或别名即可查找 Markdown 笔记。中文标题和别名支持全拼和首字母，例如输入 `gongdanzhushou` 或 `gdzs` 查找「工单助手」。
-- **在手机上搜正文**。进入「快捷搜索」设置，开启「移动端底部搜索按钮打开系统搜索」。点击底栏放大镜即可打开左侧栏的 Obsidian 内置全文搜索。关闭后恢复「切换或创建文件」。此选项默认关闭，独立于「启用快捷搜索」。
+- **在手机上搜正文**。进入「快捷搜索」设置，开启「移动端底部搜索按钮打开系统搜索」。点击底栏放大镜即可打开左侧栏的 Obsidian 内置全文搜索，插件会尝试将光标移入搜索框。关闭后恢复「切换或创建文件」。此选项默认关闭，独立于「启用快捷搜索」。
 
 快捷搜索默认开启，只读取文件名和缓存的属性，每个属性值最多取前 200 个字符，跳过正文、嵌套对象和内部字段 `position`。
 
@@ -68,7 +68,7 @@ MIT. The reading-mode lock implementation is derived from GOODJINC's View Mode L
 
 分别选择桌面端和移动端的启动主页，留空的设备会跳过自动打开。点击「我的主页」可随时回到该设备的主页。用「添加快捷页面」为常用笔记创建独立的手机功能区按钮，不影响桌面端。
 
-「移动端启动或返回前台时切回文件列表」默认开启。它只切换左侧栏中的选项，不会自动展开侧栏或清空搜索词。想保留上次选中的面板，可在「快捷搜索」设置中关闭此项。
+「移动端冷启动时选中文件列表」默认开启。仅冷启动时选中左侧栏的文件列表，不展开侧栏。从后台返回时保留当前标签。想保留上次选中的面板，可在「快捷搜索」设置中关闭此项。
 
 ### 阅读模式锁定
 

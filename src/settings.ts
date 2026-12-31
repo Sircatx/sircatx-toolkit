@@ -34,8 +34,8 @@ export interface ViewModeLockSettings {
 	quickPages: QuickPage[];
 	/** Searches note titles and cached properties without reading note bodies. */
 	quickSearchEnabled: boolean;
-	/** Redirects the mobile navbar search action to Quick search. */
-	mobileFileListOnResume: boolean;
+	/** Selects Files in the mobile drawer only during initial workspace loading. */
+	mobileFileListOnStartup: boolean;
 	quickSearchReplaceMobileNavbar: boolean;
 }
 
@@ -88,7 +88,7 @@ export const DEFAULT_SETTINGS: ViewModeLockSettings = {
 	},
 	quickPages: [],
 	quickSearchEnabled: true,
-	mobileFileListOnResume: true,
+	mobileFileListOnStartup: true,
 	quickSearchReplaceMobileNavbar: false,
 };
 
@@ -192,13 +192,13 @@ export class ViewModeLockSettingTab extends PluginSettingTab {
 							}));
 					}
 				}, {
-					name: translations.mobileFileListOnResume,
-					desc: translations.mobileFileListOnResumeDesc,
+					name: translations.mobileFileListOnStartup,
+					desc: translations.mobileFileListOnStartupDesc,
 					render: (setting) => {
 						setting.addToggle((toggle) => toggle
-							.setValue(this.plugin.settings.mobileFileListOnResume)
+							.setValue(this.plugin.settings.mobileFileListOnStartup)
 							.onChange(async (value) => {
-								this.plugin.settings.mobileFileListOnResume = value;
+								this.plugin.settings.mobileFileListOnStartup = value;
 								await this.plugin.saveSettings();
 							}));
 					}

@@ -66,7 +66,54 @@ export class QuickSearchManager {
 		const app = this.plugin.app as typeof this.plugin.app & {
 			commands?: { executeCommandById(id: string): boolean };
 		};
-		return app.commands?.executeCommandById("global-search:open") ?? false;
+		if (!app.commands?.executeCommandById("global-search:open")) return false;
+		this.focusSidebarSearch();
+		return true;
+	}
+
+	private cancelFocus?: () => void;
+
+	private focusSidebarSearch(): void {
+		this.cancelFocus?.();
+		const app = this.plugin.app as typeof this.plugin.app & {
+			nativeChrome?: { searchField?: {
+				focus?(input: HTMLInputElement, options: { select: boolean }): boolean;
+			} };
+		};
+		const deadline = performance.now() + 600;
+		let frame = 0;
+		let stable = 0;
+		const stop = () => {
+			window.cancelAnimationFrame(frame);
+			document.removeEventListener("visibilitychange", stop);
+			window.removeEventListener("pointerdown", stop, true);
+			window.removeEventListener("keydown", stop, true);
+			window.removeEventListener("input", stop, true);
+			this.cancelFocus = undefined;
+		};
+		const focus = () => {
+			if (performance.now() > deadline) return stop();
+			const view = app.workspace.getLeavesOfType("search")[0]?.view;
+			const input = view?.containerEl.querySelector<HTMLInputElement>(
+				".global-search-input-container input, input[type=search]"
+			);
+			// The drawer may still be mounting when the native button fires.
+			if (input && input.getClientRects().length) {
+				if (app.nativeChrome?.searchField?.focus?.(input, { select: false })) return stop();
+				if (document.activeElement !== input) {
+					stable = 0;
+					input.focus({ preventScroll: true });
+				}
+				if (document.activeElement === input && ++stable >= 3) return stop();
+			}
+			if (this.cancelFocus === stop) frame = window.requestAnimationFrame(focus);
+		};
+		this.cancelFocus = stop;
+		document.addEventListener("visibilitychange", stop);
+		window.addEventListener("pointerdown", stop, true);
+		window.addEventListener("keydown", stop, true);
+		window.addEventListener("input", stop, true);
+		focus();
 	}
 
 	private registerNativeNavbar(): void {
@@ -90,6 +137,7 @@ export class QuickSearchManager {
 
 	register(): void {
 		if (Platform.isMobileApp) {
+			this.plugin.register(() => this.cancelFocus?.());
 			let unloaded = false;
 			this.plugin.register(() => { unloaded = true; });
 			this.plugin.app.workspace.onLayoutReady(() => {
