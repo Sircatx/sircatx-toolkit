@@ -11,6 +11,8 @@ Enable the plugin, then open **Settings → Sircatx Toolkit**. Requires Obsidian
 - **Quick search** is on by default. Open it from the command palette or ribbon. It matches Markdown filenames and cached property names and values, including aliases. For Chinese titles and aliases, try full pinyin or initials. For example, type `gongdanzhushou` or `gdzs` to find 工单助手.
 - **Search note contents on mobile** with Obsidian’s built-in Search. Under **Quick search**, enable **Open sidebar search from the mobile bottom search button**. Tap the bottom magnifying glass to open full-text search in the left sidebar. The plugin tries to focus the search field as the sidebar opens. Turn the option off to restore the default Quick switcher. This option is off by default and works independently of Quick search.
 
+Quick search respects **Settings → Files and links → Excluded files**. Excluded notes stay hidden even when their aliases, properties, or pinyin match. Reopen Quick search after changing a rule.
+
 Quick search skips note bodies, nested objects, and internal `position` metadata. It uses up to 200 characters per property value.
 
 ## Set up navigation
@@ -61,6 +63,8 @@ MIT. The reading-mode lock implementation is derived from GOODJINC's View Mode L
 
 - **按标题或属性查找**。从命令面板或功能区打开「快捷搜索」。输入文件名、属性名、属性值或别名即可查找 Markdown 笔记。中文标题和别名支持全拼和首字母，例如输入 `gongdanzhushou` 或 `gdzs` 查找「工单助手」。
 - **在手机上搜正文**。进入「快捷搜索」设置，开启「移动端底部搜索按钮打开系统搜索」。点击底栏放大镜即可打开左侧栏的 Obsidian 内置全文搜索，插件会尝试将光标移入搜索框。关闭后恢复「切换或创建文件」。此选项默认关闭，独立于「启用快捷搜索」。
+
+快捷搜索沿用 **设置 → 文件与链接 → 排除文件** 中的规则。即使标题、别名、属性或拼音匹配，被排除的笔记也不会显示。修改规则后重新打开快捷搜索即可，无需在插件中重复设置。
 
 快捷搜索默认开启，只读取文件名和缓存的属性，每个属性值最多取前 200 个字符，跳过正文、嵌套对象和内部字段 `position`。
 

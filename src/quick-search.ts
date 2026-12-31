@@ -16,8 +16,14 @@ class QuickSearchModal extends FuzzySuggestModal<QuickSearchItem> {
 	}
 
 	getItems(): QuickSearchItem[] {
-		return this.plugin.app.vault.getMarkdownFiles().map((file) => {
-			const frontmatter = this.plugin.app.metadataCache.getFileCache(file)?.frontmatter ?? {};
+		const { vault, metadataCache } = this.plugin.app;
+		// Apply Obsidian's own exclusions before indexing properties and pinyin.
+		const cache = metadataCache as typeof metadataCache & {
+			isUserIgnored?(path: string): boolean;
+		};
+		const files = vault.getMarkdownFiles().filter(file => !cache.isUserIgnored?.(file.path));
+		return files.map((file) => {
+			const frontmatter = metadataCache.getFileCache(file)?.frontmatter ?? {};
 			const propertyParts: string[] = [];
 			const aliases: string[] = [];
 
