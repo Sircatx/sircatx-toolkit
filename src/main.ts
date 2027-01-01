@@ -1,4 +1,4 @@
-import { getAllTags, MarkdownView, Notice, Platform, Plugin, TFile, type WorkspaceLeaf, type CachedMetadata } from "obsidian";
+import { getAllTags, MarkdownView, Notice, Platform, Plugin, TFile, TFolder, type WorkspaceLeaf, type CachedMetadata } from "obsidian";
 import { pinyin } from "pinyin-pro";
 import { getTranslations } from "./i18n";
 import { registerCopyInlineCode } from "./copy-inline-code";
@@ -62,6 +62,15 @@ export default class ViewModeLockPlugin extends Plugin {
 				return true;
 			}
 		});
+
+		this.registerEvent(this.app.workspace.on("file-menu", (menu, file) => {
+			if (!(file instanceof TFolder) || file.isRoot()) return;
+			const enabled = this.folderReadingRules(file.path).some(rule => rule.enabled);
+			menu.addItem(item => item
+				.setIcon("book-open")
+				.setTitle(enabled ? translations.unlockFolder : translations.lockFolder)
+				.onClick(() => this.setFolderReading(file.path, !enabled)));
+		}));
 
 		this.registerEvent(this.app.workspace.on("active-leaf-change", () => this.queueEnforcement()));
 		this.registerEvent(this.app.workspace.on("layout-change", () => this.queueEnforcement()));
@@ -200,6 +209,26 @@ export default class ViewModeLockPlugin extends Plugin {
 			case "source":
 				return { mode: "source", source: true };
 		}
+	}
+
+	private folderReadingRules(path: string): LockRule[] {
+		return this.settings.rules.filter(rule => rule.kind === "folder" && rule.mode === "reading"
+			&& rule.pattern.trim().replace(/^\/+|\/+$/g, "") === path);
+	}
+
+	private async setFolderReading(path: string, enabled: boolean): Promise<void> {
+		const matches = this.folderReadingRules(path);
+		if (enabled) {
+			const rule: LockRule = matches[0] ?? {
+				id: crypto.randomUUID(), kind: "folder", mode: "reading", pattern: path, value: "", enabled
+			};
+			rule.enabled = true;
+			this.settings.rules = [rule, ...this.settings.rules.filter(item => item !== rule)];
+		} else {
+			for (const rule of matches) rule.enabled = false;
+		}
+		await this.saveSettings();
+		await this.enforceActiveView();
 	}
 
 	private getDecision(file: TFile): LockDecision {

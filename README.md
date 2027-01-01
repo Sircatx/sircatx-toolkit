@@ -23,6 +23,8 @@ Choose a startup note for desktop and another for mobile. Leave either field bla
 
 ## Lock Reading view
 
+Right-click or long-press a folder and choose **Lock folder in reading view**. This puts the rule first and includes subfolders. Choose **Disable folder reading rule** to let other rules apply.
+
 Choose a policy for each device. **Always use Reading view** and **Disable locking** take precedence over note settings and rules. With **Follow existing rules**, the plugin checks the note property first, then folder, tag, or property rules. The rule editor suggests existing values.
 
 To lock one note, add this property to its frontmatter. You can also use `是` as the value or change the property name in settings.
@@ -75,6 +77,8 @@ MIT. The reading-mode lock implementation is derived from GOODJINC's View Mode L
 「移动端冷启动时选中文件列表」默认开启。仅冷启动时选中左侧栏的文件列表，不展开侧栏。从后台返回时保留当前标签。想保留上次选中的面板，可在「快捷搜索」设置中关闭此项。
 
 ### 阅读模式锁定
+
+右键或长按文件夹，选择 **锁定文件夹为阅读模式**，规则会放在列表首位，包含子文件夹。再次从菜单停用该规则后，其他规则仍然生效。
 
 桌面端和移动端可以分别设置。设备上的强制阅读或禁用锁定优先级最高。按规则执行时，先检查单篇笔记属性，再匹配文件夹、标签或属性规则。编辑规则时会提示已有选项。
 

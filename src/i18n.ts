@@ -37,6 +37,8 @@ export interface Translations {
 	newRuleDesc: string;
 	addRule: string;
 	commandToggleCurrent: string;
+	lockFolder: string;
+	unlockFolder: string;
 	noteLockEnabled: string;
 	noteLockDisabled: string;
 	noteSettingSavedDeviceOverride: string;
@@ -118,6 +120,8 @@ const EN: Translations = {
 	newRuleDesc: "Add another folder, tag, or property rule.",
 	addRule: "Add rule",
 	commandToggleCurrent: "Toggle lock for current note",
+	lockFolder: "Lock folder in reading view",
+	unlockFolder: "Disable folder reading rule",
 	noteLockEnabled: "Reading lock enabled for this note.",
 	noteLockDisabled: "Reading lock disabled for this note.",
 	noteSettingSavedDeviceOverride: "Note setting saved. The current device behavior takes priority.",
@@ -199,6 +203,8 @@ const KO: Translations = {
 	newRuleDesc: "폴더, 태그 또는 속성 규칙을 추가합니다.",
 	addRule: "규칙 추가",
 	commandToggleCurrent: "현재 노트 잠금 전환",
+	lockFolder: "폴더를 읽기 모드로 잠그기",
+	unlockFolder: "폴더 읽기 규칙 끄기",
 	noteLockEnabled: "현재 노트의 읽기 모드 잠금을 켰습니다.",
 	noteLockDisabled: "현재 노트의 읽기 모드 잠금을 해제했습니다.",
 	noteSettingSavedDeviceOverride: "노트 설정을 저장했습니다. 현재 기기의 동작 설정이 우선합니다.",
@@ -280,6 +286,8 @@ const ZH_CN: Translations = {
 	newRuleDesc: "添加文件夹、标签或属性规则。",
 	addRule: "添加规则",
 	commandToggleCurrent: "切换当前笔记的视图锁定",
+	lockFolder: "锁定文件夹为阅读模式",
+	unlockFolder: "停用此文件夹的阅读规则",
 	noteLockEnabled: "已为当前笔记启用阅读视图锁定。",
 	noteLockDisabled: "已为当前笔记禁用阅读视图锁定。",
 	noteSettingSavedDeviceOverride: "笔记设置已保存，但当前设备的行为设置具有更高优先级。",
